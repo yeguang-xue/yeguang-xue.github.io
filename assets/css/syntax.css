@@ -1,48 +1,48 @@
-/* Neutral dark highlighting palette, readable in both site themes. */
+/* Theme-aware Rouge highlighting palette. */
 .highlight {
-  color: #e6edf3;
-  background: #0d1117;
-  border: 1px solid #30363d;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
   border-radius: .375rem;
 }
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cpf,
 .highlight .cm, .highlight .c1, .highlight .cp, .highlight .cs {
-  color: #8b949e;
+  color: var(--code-comment);
   font-style: italic;
 }
-.highlight .err { color: #ffa198; background: #490202; }
-.highlight .gi { color: #aff5b4; background: #033a16; }
-.highlight .gd { color: #ffa198; background: #490202; }
+.highlight .err { color: var(--code-error); background: var(--code-error-bg); }
+.highlight .gi { color: var(--code-insert); background: var(--code-insert-bg); }
+.highlight .gd { color: var(--code-error); background: var(--code-error-bg); }
 .highlight .ge { font-style: italic; }
-.highlight .gr, .highlight .gt { color: #ffa198; }
-.highlight .gh, .highlight .go, .highlight .gp { color: #8b949e; }
+.highlight .gr, .highlight .gt { color: var(--code-error); }
+.highlight .gh, .highlight .go, .highlight .gp { color: var(--code-comment); }
 .highlight .gs { font-weight: 600; }
-.highlight .gu { color: #79c0ff; }
+.highlight .gu { color: var(--code-number); }
 .highlight .k, .highlight .kv, .highlight .kc, .highlight .kd,
 .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kn,
 .highlight .ow, .highlight .o, .highlight .sa {
-  color: #ff7b72;
+  color: var(--code-keyword);
 }
 .highlight .mf, .highlight .mh, .highlight .il, .highlight .mi,
 .highlight .mo, .highlight .m, .highlight .mb, .highlight .mx,
 .highlight .se {
-  color: #79c0ff;
+  color: var(--code-number);
 }
 .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s2,
 .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr,
 .highlight .s1, .highlight .ss, .highlight .s, .highlight .dl {
-  color: #a5d6ff;
+  color: var(--code-string);
 }
 .highlight .na, .highlight .nc, .highlight .nd, .highlight .ne,
 .highlight .nf, .highlight .fm {
-  color: #d2a8ff;
+  color: var(--code-function);
 }
-.highlight .no { color: #ffa657; }
+.highlight .no { color: var(--code-constant); }
 .highlight .bp, .highlight .nb, .highlight .ni, .highlight .nn,
 .highlight .vc, .highlight .vg, .highlight .vi, .highlight .nv,
 .highlight .vm, .highlight .w, .highlight .nl {
-  color: #e6edf3;
+  color: var(--code-text);
 }
-.highlight .nt { color: #7ee787; }
+.highlight .nt { color: var(--code-tag); }

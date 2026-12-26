@@ -7,6 +7,20 @@
     --border: #dee2e6;
     --surface: #f8f9fa;
     --header: #212529;
+    --code-bg: #f6f8fa;
+    --code-text: #1f2328;
+    --code-border: #d1d9e0;
+    --code-comment: #59636e;
+    --code-keyword: #cf222e;
+    --code-string: #0a3069;
+    --code-number: #0550ae;
+    --code-function: #8250df;
+    --code-constant: #953800;
+    --code-tag: #116329;
+    --code-error: #82071e;
+    --code-error-bg: #ffebe9;
+    --code-insert: #116329;
+    --code-insert-bg: #dafbe1;
 }
 
 [data-theme="dark"] {
@@ -18,6 +32,20 @@
     --border: #495057;
     --surface: #2b3035;
     --header: #16191d;
+    --code-bg: #0d1117;
+    --code-text: #e6edf3;
+    --code-border: #30363d;
+    --code-comment: #8b949e;
+    --code-keyword: #ff7b72;
+    --code-string: #a5d6ff;
+    --code-number: #79c0ff;
+    --code-function: #d2a8ff;
+    --code-constant: #ffa657;
+    --code-tag: #7ee787;
+    --code-error: #ffa198;
+    --code-error-bg: #490202;
+    --code-insert: #aff5b4;
+    --code-insert-bg: #033a16;
 }
 
 * { box-sizing: border-box; }
@@ -172,6 +200,8 @@ table { border-collapse: collapse; }
 .post-meta .icon { margin-right: .25rem; }
 .post-meta .icon:not(:first-child) { margin-left: .75rem; }
 .post-content { line-height: 1.5; }
+.post-content ul, .post-content ol { padding-left: 1.5rem; list-style-position: outside; }
+.post-content li > ul, .post-content li > ol { margin-top: .5rem; }
 .post-preview { margin-bottom: 1.5rem; }
 .post-preview-title { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 500; }
 .archive-post { margin-bottom: 0; }
@@ -211,10 +241,10 @@ pre code { color: inherit; font-size: inherit; }
     margin: 1rem 0;
     font-family: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
 }
-.highlight pre { margin: 0; background: #0d1117; border-radius: inherit; }
+.highlight pre { margin: 0; background: var(--code-bg); border-radius: inherit; }
 .highlight pre code { display: block; padding: 1rem; white-space: pre; overflow-x: auto; line-height: 1.5; }
 .highlight pre table * { border-style: none; }
-.highlight .lineno { padding: 0 5px; color: #6e7681; border-right: 1px solid #30363d; }
+.highlight .lineno { padding: 0 5px; color: var(--code-comment); border-right: 1px solid var(--code-border); }
 
 /* Footer */
 .site-footer { margin: 1.5rem 0 0; padding: 1.5rem 1rem 1rem; border-top: 1px solid var(--border); text-align: center; }

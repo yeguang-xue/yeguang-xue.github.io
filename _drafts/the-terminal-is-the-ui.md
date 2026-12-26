@@ -135,7 +135,7 @@ flowchart BT
   - **Lower policy risk on subscriptions.** Model providers have gotten stricter about using subscription accounts through third-party wrappers, SDKs, or ACP bridges rather than their official CLIs. Running directly inside each vendor's own CLI avoids that gray area.
 - **Artifacts + terminal browser for rich reports.** Long tables, diagrams, and interactive outputs are rough to read in scrolling terminal text. Agents write self-contained HTML artifacts and pop them open in the terminal browser next to the conversation, which brings back T3 Code's inline preview without tying the two tools together.
 
----
+## Closing
 
 The parts I don't own (the terminal, the harnesses, the models) keep improving, and my setup improves with them for free. The part I own stays small and fits my workflow exactly: it routes work, and it remembers.
 
