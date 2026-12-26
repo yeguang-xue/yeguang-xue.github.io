@@ -8,7 +8,8 @@
     pre.mermaid {
         overflow-x: auto;
         padding: 1rem;
-        background: #ffffff;
+        background: var(--bg);
+        color: var(--text);
         text-align: center;
     }
 
@@ -23,7 +24,65 @@
 <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 
-    mermaid.initialize({ startOnLoad: false });
+    const root = document.documentElement;
+    const diagrams = [...document.querySelectorAll('pre.mermaid')];
+    const sources = new Map(diagrams.map(diagram => [diagram, diagram.textContent]));
+    let rendering = false;
+    let renderAgain = false;
+    let renderedTheme;
+
+    async function renderDiagrams() {
+        const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+        if (rendering) {
+            renderAgain = true;
+            return;
+        }
+        if (theme === renderedTheme) return;
+
+        rendering = true;
+        try {
+            const styles = getComputedStyle(root);
+            const color = name => styles.getPropertyValue(name).trim();
+            const foreground = theme === 'dark' ? color('--muted') : '#1e1e1e';
+
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'base',
+                themeVariables: {
+                    fontFamily: 'Excalifont, Comic Sans MS, cursive',
+                    background: color('--bg'),
+                    primaryColor: theme === 'dark' ? color('--surface') : '#ffffff',
+                    primaryTextColor: color('--text'),
+                    primaryBorderColor: foreground,
+                    lineColor: foreground,
+                    textColor: color('--text'),
+                    clusterBkg: color('--bg'),
+                    clusterBorder: foreground,
+                    edgeLabelBackground: color('--bg')
+                }
+            });
+
+            diagrams.forEach(diagram => {
+                diagram.removeAttribute('data-processed');
+                diagram.textContent = sources.get(diagram);
+            });
+            await mermaid.run({ nodes: diagrams });
+            renderedTheme = theme;
+        } catch (error) {
+            console.error('Mermaid rendering failed:', error);
+        } finally {
+            rendering = false;
+            if (renderAgain) {
+                renderAgain = false;
+                await renderDiagrams();
+            }
+        }
+    }
+
     await document.fonts.load('18px Excalifont');
-    await mermaid.run({ querySelector: '.mermaid' });
+    new MutationObserver(renderDiagrams).observe(root, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+    });
+    await renderDiagrams();
 </script>

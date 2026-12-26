@@ -57,17 +57,9 @@ T3 Code and Orca are full apps: they own the UI and drive the harnesses undernea
 <pre class="mermaid">
 %%{init: {
   "look": "handDrawn",
-  "theme": "base",
   "themeVariables": {
     "fontFamily": "Excalifont, Comic Sans MS, cursive",
-    "fontSize": "18px",
-    "primaryColor": "#ffffff",
-    "primaryTextColor": "#1e1e1e",
-    "primaryBorderColor": "#1e1e1e",
-    "lineColor": "#1e1e1e",
-    "clusterBkg": "#ffffff",
-    "clusterBorder": "#1e1e1e",
-    "edgeLabelBackground": "#ffffff"
+    "fontSize": "18px"
   },
   "flowchart": {
     "curve": "basis",
@@ -105,15 +97,9 @@ On top of Rex, the day-to-day workflow rests on three pieces:
   <pre class="mermaid">
 %%{init: {
   "look": "handDrawn",
-  "theme": "base",
   "themeVariables": {
     "fontFamily": "Excalifont, Comic Sans MS, cursive",
-    "fontSize": "18px",
-    "primaryColor": "#ffffff",
-    "primaryTextColor": "#1e1e1e",
-    "primaryBorderColor": "#1e1e1e",
-    "lineColor": "#1e1e1e",
-    "edgeLabelBackground": "#ffffff"
+    "fontSize": "18px"
   },
   "flowchart": {
     "curve": "basis",
