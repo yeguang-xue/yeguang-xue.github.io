@@ -50,9 +50,9 @@ Erwin breaks T3 Code and Orca down layer by layer. Most of my setup is just pick
 
 One thing I skipped is T3 Code's mid-thread context handoff between models. When I want to switch models, I just start a fresh session with a brief and let the shared log cover the history.
 
-### Decoupled around Rex
+### Going headless
 
-T3 Code and Orca are full apps: they own the UI and drive the harnesses underneath. With Rex as the front end, the orchestrator can stay headless:
+T3 Code and Orca are full apps: they own the UI and drive the harnesses underneath. With a modern terminal as the front end, the orchestrator can stay headless:
 
 <pre class="mermaid">
 %%{init: {
@@ -86,11 +86,11 @@ flowchart TB
 
 The terminal owns layout, machines, and attention. The harnesses own the conversation, tools, and permission prompts. The orchestrator owns the rest: who each agent is, where messages go, when an agent wakes, and what happened.
 
-Rex makes this easy because almost everything it does is scriptable via its CLI and server API: sessions (`rex new`, `rex session`), tabs and panes (`rex run`, `rex split`), screen capture and interrupts (`rex capture`, `rex send-key`), event streams (`rex events`), remote servers (`-S`), and "needs attention" tab badges. In practice, the orchestrator only needs a handful of those (open/rename/close a tab, send an interrupt, find a pane, badge a tab), so plugging in another modern terminal like Herdr or Tern is just a small adapter.
+The orchestrator itself asks very little of the terminal: open, rename, or close a tab, send an interrupt, find which pane a process lives in, and badge a tab that needs attention. Any modern terminal with a CLI or API for those (Herdr, Rex, Tern, and others) works behind a small adapter.
 
-### Interface around Rex
+### Living inside Rex
 
-On top of Rex, the day-to-day workflow rests on three pieces:
+I built my setup around Rex because almost everything it does is scriptable via its CLI and server API: sessions (`rex new`, `rex session`), tabs and panes (`rex run`, `rex split`), screen capture and interrupts (`rex capture`, `rex send-key`), event streams (`rex events`), remote servers (`-S`), and "needs attention" tab badges. On top of that, the day-to-day workflow rests on three pieces:
 
 - **Rex sessions for grouping and attention.** Each task tree gets its own Rex session, spawned workers open as tabs next to their parent across machines, and the session title tracks the root task. Attention flows up the same tree: a stuck worker asks its spawner, which handles what it can and escalates only what actually needs me. When a root session needs input, the harness signals Rex and the tab lights up. That way my attention scales with how many tasks I started, not how many agents are running.
 
