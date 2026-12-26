@@ -32,19 +32,6 @@ layout: site
 
         <div class="post-content">
             {{ page.content }}
-
-            {% if page.license %}
-            <h2 data-toc-exclude>License</h2>
-            {% if page.license == 'CC-BY' %}
-            {% include license-by.html %}
-            {% endif %}
-            {% if page.license == 'CC-BY-NC-ND' %}
-            {% include license-by-nc-nd.html %}
-            {% endif %}
-            {% if page.license == 'CC-BY-NC-SA' %}
-            {% include license-by-nc-sa.html %}
-            {% endif %}
-            {% endif %}
         </div>
     </article>
 
