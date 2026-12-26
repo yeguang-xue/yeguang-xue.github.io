@@ -7,6 +7,9 @@
 
     <h2>Categories</h2>
     <ul class="no-bullet link-list">
+        <li>
+            <a href="{{ site.baseurl }}/blog/list">{% include icon.html name="file-post" %}All Posts</a>
+        </li>
         {% for category in site.categories %}
         <li>
             <a href="{{ site.baseurl }}/blog/{{ category[0] | downcase | replace: ' ', '-' }}">{% include icon.html name="file-post" %}{{ category[0] }}</a>

@@ -1,15 +1,10 @@
 ---
 layout: blank_left_panel
 title: Yeguang's blog | All Posts
-description: List of blog posts by categories
+description: List of all blog posts in chronological order
 ---
 
-{% for category in site.categories %}
+{% assign section_title = "All Posts" %}
+{% assign section_posts = site.posts %}
 
-{% assign section_title = category[0] %}
-{% assign section_posts = site.categories[section_title] %}
 {% include list-posts.html %}
-
-<hr>
-
-{% endfor %}
