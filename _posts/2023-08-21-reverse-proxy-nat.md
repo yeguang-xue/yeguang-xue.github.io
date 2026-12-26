@@ -19,12 +19,12 @@ With the existence of NAT, some extra efforts will be required to make internal 
 
 Port forwarding at NAT router is the most straightforward approach to expose services. NAT router will be responsible to forward incoming traffic on a specific port to a designated internal IP address and port. This feature is supported by most home routers, and you can find the configuration from the management UI (usually under "Advanced Setup"). 
 
-<div class="card mb-3">
-  <img class="card-img-top" src="https://i.postimg.cc/9Fs9Nnz4/port-forward.png" alt="Port Forwarding Configuration">
-  <div class="card-body">
-    <p class="card-text text-start">Port Forwarding Configuration from a TP-Link Router</p>
-  </div>
-</div>
+<figure class="figure-card">
+  <img src="https://i.postimg.cc/9Fs9Nnz4/port-forward.png" alt="Port Forwarding Configuration">
+  <figcaption>
+    <p>Port Forwarding Configuration from a TP-Link Router</p>
+  </figcaption>
+</figure>
 
 However, there are two major disadvantages with port forwarding at NAT router: 
 
@@ -95,12 +95,12 @@ However, I typically only use SSH tunneling for testing purposes due to the foll
 
 `frp` needs to be deployed on both public proxy server and local server. The latest version (as of 2024/1/21) of `frp` recommends using [TOML](https://toml.io/en/) as its config file. 
 
-<div class="card mb-3">
-  <img class="card-img-top" src="https://raw.githubusercontent.com/fatedier/frp/dev/doc/pic/architecture.png" alt="frp architecture">
-  <div class="card-body">
-    <p class="card-text text-start">Architecture of <code>frp</code>: <code>frps</code> is deployed on public proxy server, and  <code>frpc</code> is deployed on local service provider</p>
-  </div>
-</div>
+<figure class="figure-card">
+  <img src="https://raw.githubusercontent.com/fatedier/frp/dev/doc/pic/architecture.png" alt="frp architecture">
+  <figcaption>
+    <p>Architecture of <code>frp</code>: <code>frps</code> is deployed on public proxy server, and  <code>frpc</code> is deployed on local service provider</p>
+  </figcaption>
+</figure>
 
 `frps` is deployed on public proxy server. A typical `frps.toml` looks like the following:
 

@@ -2,9 +2,17 @@
 layout: site
 ---
 
-<div class="row">
-    <div class="col-12 col-md-8 col-lg-9">
+<div class="layout-grid post-layout">
+    <aside class="post-toc">
+        <nav class="post-toc-inner" aria-labelledby="post-toc-title">
+            <div class="post-toc-content">
+                <h2 id="post-toc-title">On this page</h2>
+                <div id="post-toc-content"></div>
+            </div>
+        </nav>
+    </aside>
 
+    <article>
         <h1>
             <a href="{{ site.baseurl }}{{ page.url }}">
                 {% if page.title-display %}
@@ -14,11 +22,10 @@ layout: site
                 {% endif %}
             </a>
         </h1>
-        <div>
-            <i class="bi bi-calendar"></i>
-            <span>{{ page.date | date_to_string }}</span>
-            &nbsp;
-            <i class="bi bi-tags"></i>
+        <div class="post-meta">
+            {% include icon.html name="calendar" %}
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>
+            {% include icon.html name="tags" %}
             <span>{{ page.tags | array_to_sentence_string }}</span>
         </div>
         <hr>
@@ -27,7 +34,7 @@ layout: site
             {{ page.content }}
 
             {% if page.license %}
-            <h2>License</h2>
+            <h2 data-toc-exclude>License</h2>
             {% if page.license == 'CC-BY' %}
             {% include license-by.html %}
             {% endif %}
@@ -38,27 +45,8 @@ layout: site
             {% include license-by-nc-sa.html %}
             {% endif %}
             {% endif %}
-
-            <hr class="border-0 mt-4" />
-            <h2 class="visually-hidden">Comments</h2>
-            {% include disqus.html %}
         </div>
-    </div>
+    </article>
 
-    <div class="d-none d-md-block col-12 col-md-4 col-lg-3">
-        <div class="p-4 border-start">
-            <h2 class="h5">
-                Recommended
-            </h2>
-
-            <ul>
-                {% assign cat = page.categories[0] %}
-                {% for post in site.categories[cat] limit:5 %}
-                <li>
-                    <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
 </div>
+<script src="/assets/js/post-toc.js" defer></script>

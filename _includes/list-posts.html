@@ -1,22 +1,11 @@
-<h2>
-    {{ section_title }}
-</h2>
+<h2>{{ section_title }}</h2>
 <hr>
 
-<ul class="list-no-bullet">
+<ul class="no-bullet">
     {% for post in section_posts %}
-    <li class="d-none d-lg-block">
-        <span class="font-monospace text-secondary">{{ post.date | date: '%Y-%m-%d' }}</span>
-        <span class="ml-2">
-            &raquo; <a href="{{ post.url }}">{{ post.title }}</a>
-        </span>
-    </li>
-
-    <li class="d-block d-lg-none">
-        <div class="font-monospace text-secondary">{{ post.date | date: '%Y-%m-%d' }}</div>
-        <div class="ml-1 mb-2">
-            &raquo; <a href="{{ post.url }}">{{ post.title }}</a>
-        </div>
+    <li class="archive-post">
+        <time class="post-date font-monospace" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        <span class="archive-post-link">&raquo; <a href="{{ post.url }}">{{ post.title }}</a></span>
     </li>
     {% endfor %}
 </ul>

@@ -14,7 +14,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-<div class="ratio ratio-16x9 mb-3">
+<div class="video-embed">
 <iframe src="https://www.youtube.com/embed/THuuYpEgfeU?rel=0" allowfullscreen></iframe>
 </div>
 
@@ -24,12 +24,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-<div class="card mb-3">
-  <img class="card-img-top" src="https://i.postimg.cc/zGX60FDm/station-1.jpg" alt="a image">
-  <div class="card-body">
-    <p class="card-text text-start">a image</p>
-  </div>
-</div>
+<figure class="figure-card">
+  <img src="https://i.postimg.cc/zGX60FDm/station-1.jpg" alt="a image">
+  <figcaption>
+    <p>a image</p>
+  </figcaption>
+</figure>
 
 ## Example of Code Snippet
 

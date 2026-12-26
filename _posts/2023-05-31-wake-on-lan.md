@@ -17,12 +17,12 @@ last_modified_at: 2024/01/15
 
 My workstation uses an Asus ROG motherboard. To enable WoL, first enter BIOS interface by pressing `delete` during startup. Then goto \[Advanced Mode\] ->  \[Advanced\] ->  \[APM Configuration\], enable \[Power On By PCI-E\]. For more info please check [Asus support page](https://www.asus.com/support/FAQ/1045950/).
 
-<div class="card mb-3">
-  <img class="card-img-top" src="https://i.postimg.cc/5NLnD26M/bios-wol.png" alt="BIOS Setup to Enable WoL">
-  <div class="card-body">
-    <p class="card-text text-start">BIOS Setup to Enable WoL. Figure from Asus support page</p>
-  </div>
-</div>
+<figure class="figure-card">
+  <img src="https://i.postimg.cc/5NLnD26M/bios-wol.png" alt="BIOS Setup to Enable WoL">
+  <figcaption>
+    <p>BIOS Setup to Enable WoL. Figure from Asus support page</p>
+  </figcaption>
+</figure>
 
 ## Linux Setup
 

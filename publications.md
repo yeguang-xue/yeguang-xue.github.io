@@ -5,25 +5,14 @@ disable-ads: True
 last_modified_at: 2024/01/20
 ---
 
-<h1 class="">{{ page.title }}</h1>
+<h1>{{ page.title }}</h1>
 <hr>
 
-<div class="row justify-content-around">
-    <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
-        <a href="http://stm.sciencemag.org/content/8/366/366ra165.short" target="_blank" role="button"><img class="mx-auto d-block mb-3" src="/assets/images/2016scitranslmed-sweatsensor.png" width="192" height="256"></a>
-    </div>
-    <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
-        <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adhm.201500110" target="_blank"
-                role="button"><img class="mx-auto d-block mb-3" src="/assets/images/2016adhm-coretemperature.png" width="192" height="256"></a>
-    </div>
-    <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
-        <a href="http://pubs.rsc.org/en/content/articlehtml/2017/lc/c7lc00525c" target="_blank"
-                role="button"><img class="mx-auto d-block mb-3" src="/assets/images/2017labchip-cbv.png" width="192" height="256"></a>
-    </div>
-    <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
-        <a href="http://pubs.rsc.org/en/content/articlehtml/2017/lc/c7lc00525c" target="_blank"
-                role="button"><img class="mx-auto d-block mb-3" src="/assets/images/2020labchip-capacitive.jpg" width="192" height="256"></a>
-    </div>
+<div class="publication-covers">
+    <a class="publication-cover" href="http://stm.sciencemag.org/content/8/366/366ra165.short" target="_blank" rel="noopener"><img src="/assets/images/2016scitranslmed-sweatsensor.png" width="192" height="256" alt="Stretchable sweat sensor publication cover"></a>
+    <a class="publication-cover" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adhm.201500110" target="_blank" rel="noopener"><img src="/assets/images/2016adhm-coretemperature.png" width="192" height="256" alt="Core body temperature sensor publication cover"></a>
+    <a class="publication-cover" href="http://pubs.rsc.org/en/content/articlehtml/2017/lc/c7lc00525c" target="_blank" rel="noopener"><img src="/assets/images/2017labchip-cbv.png" width="192" height="256" alt="Cerebral blood volume sensor publication cover"></a>
+    <a class="publication-cover" href="http://pubs.rsc.org/en/content/articlehtml/2017/lc/c7lc00525c" target="_blank" rel="noopener"><img src="/assets/images/2020labchip-capacitive.jpg" width="192" height="256" alt="Capacitive sweat sensor publication cover"></a>
 </div>
 
 <ol>
@@ -81,4 +70,4 @@ last_modified_at: 2024/01/20
 
 </ol>
 
-<p class="text-end"> Last updated on {{ page.last_modified_at }} </p>
+<p class="last-updated"> Last updated on {{ page.last_modified_at }} </p>
